@@ -13,17 +13,6 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="assets/cdcs_logo.svg">
-  <script>
-    (function () {
-      try {
-        var stored = localStorage.getItem('cdcs-theme');
-        var theme = (stored === 'light' || stored === 'dark')
-          ? stored
-          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.setAttribute('data-theme', theme);
-      } catch (e) {}
-    })();
-  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -48,17 +37,6 @@
             <a class="nav-github" href="https://github.com/SimonAB/cdcs" target="_blank" rel="noopener">
               GitHub
             </a>
-          </li>
-          <li>
-            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Toggle colour theme">
-              <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"></path>
-              </svg>
-              <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-              </svg>
-            </button>
           </li>
         </ul>
       </nav>
@@ -664,32 +642,6 @@ close(handle)</code></pre>
 
   <script>
     (function () {
-      function currentTheme() {
-        var attr = document.documentElement.getAttribute('data-theme');
-        if (attr === 'light' || attr === 'dark') return attr;
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-
-      function applyTheme(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        try { localStorage.setItem('cdcs-theme', theme); } catch (e) {}
-        var toggle = document.getElementById('theme-toggle');
-        if (toggle) {
-          toggle.setAttribute(
-            'aria-label',
-            theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
-          );
-        }
-      }
-
-      var themeToggle = document.getElementById('theme-toggle');
-      if (themeToggle) {
-        applyTheme(currentTheme());
-        themeToggle.addEventListener('click', function () {
-          applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
-        });
-      }
-
       document.querySelectorAll('.copy-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var text = btn.getAttribute('data-copy');
