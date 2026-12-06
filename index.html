@@ -84,7 +84,10 @@
             <span>Graphical surgery &amp; identification</span>
             <code>dagfigure_do_comparison(scm, Do(:A))</code>
           </div>
-          <img src="assets/hero_dag_comparison.svg" alt="Side-by-side comparison of factual and intervened causal DAGs under Do(:A) rendered with DAGMakie and CausalDynamics">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="assets/hero_dag_comparison_dark.svg">
+            <img src="assets/hero_dag_comparison.svg" alt="Side-by-side comparison of factual and intervened causal DAGs under Do(:A) rendered with DAGMakie and CausalDynamics">
+          </picture>
           <figcaption class="hero-visual-caption">
             Pearl’s canonical backdoor-and-mediation DAG (<em>Causality</em>, Fig. 3.1) under <code>Do(:A)</code> surgery rendered with <code>DAGMakie.jl</code> and <code>CausalDynamics.jl</code>: incoming confounding edges from <code>Z₁</code> and <code>W</code> into <code>A</code> are severed while preserving downstream mediation through <code>M</code>.
           </figcaption>
@@ -349,7 +352,10 @@ P(Y_{A=1} \mid A = 0, Y = y)">Copy LaTeX</button>
         <div class="gallery-grid">
           <article class="gallery-card">
             <div class="gallery-media">
-              <img src="assets/miguel_kremer_temporal_graph.svg" alt="Two-slice semi-annual helminth transmission and school attendance transition from Miguel and Kremer (2004)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/miguel_kremer_temporal_graph_dark.svg">
+                <img src="assets/miguel_kremer_temporal_graph.svg" alt="Two-slice semi-annual helminth transmission and school attendance transition from Miguel and Kremer (2004)">
+              </picture>
             </div>
             <div class="gallery-body">
               <div>
@@ -367,7 +373,10 @@ P(Y_{A=1} \mid A = 0, Y = y)">Copy LaTeX</button>
 
           <article class="gallery-card">
             <div class="gallery-media">
-              <img src="assets/sugihara_temporal_graphs.svg" alt="Observationally equivalent direct-coupling and shared-latent-driver temporal transitions from Sugihara et al. (2012)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/sugihara_temporal_graphs_dark.svg">
+                <img src="assets/sugihara_temporal_graphs.svg" alt="Observationally equivalent direct-coupling and shared-latent-driver temporal transitions from Sugihara et al. (2012)">
+              </picture>
             </div>
             <div class="gallery-body">
               <div>
@@ -507,7 +516,10 @@ close(handle)</code></pre>
           <!-- Case Study 3: NHEFS / Hernán & Robins -->
           <article class="case-card">
             <div class="case-figures">
-              <img src="assets/nhefs_temporal_graph.svg" alt="Two-slice temporal transition for the NHEFS smoking-cessation and body-weight CDM">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/nhefs_temporal_graph_dark.svg">
+                <img src="assets/nhefs_temporal_graph.svg" alt="Two-slice temporal transition for the NHEFS smoking-cessation and body-weight CDM">
+              </picture>
             </div>
             <div class="case-body">
               <div>
@@ -542,7 +554,10 @@ close(handle)</code></pre>
           <!-- Case Study 4: California Prop 99 -->
           <article class="case-card">
             <div class="case-figures">
-              <img src="assets/prop99_did_swig.svg" alt="Difference-in-differences factual DAG and SWIG for the California Proposition 99 contrast">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="assets/prop99_did_swig_dark.svg">
+                <img src="assets/prop99_did_swig.svg" alt="Difference-in-differences factual DAG and SWIG for the California Proposition 99 contrast">
+              </picture>
             </div>
             <div class="case-body">
               <div>

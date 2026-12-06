@@ -72,7 +72,7 @@
     --code-ink: #e2e8f0;
     --header-bg: rgba(11, 18, 32, 0.92);
     --hero-top: #0f172a;
-    --figure-bg: #f8fafc;
+    --figure-bg: #111827;
     --on-accent: #f1f5f9;
     --install-border: #334155;
     --install-muted: #94a3b8;
@@ -444,6 +444,13 @@ div[id] {
   color: var(--accent-deep);
   font-size: 0.76rem;
   white-space: nowrap;
+}
+
+.hero-visual picture,
+.gallery-media picture,
+.case-figures picture {
+  display: block;
+  width: 100%;
 }
 
 .hero-visual img {
