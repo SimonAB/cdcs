@@ -394,7 +394,7 @@ P(Y_{A=1} \mid A = 0, Y = y)">Copy LaTeX</button>
             <div class="bibtex-header">
               <span>Live multi-editor room</span>
               <button type="button" class="copy-btn" data-copy="using CausalWorkbench
-handle = dag_studio(spec; share = :serve, room_path = &quot;study_room.json&quot;)
+handle = dag_studio(spec; share = :serve, persist_path = &quot;study_room.json&quot;)
 # Or share globally over HTTPS for a workshop:
 # handle = dag_studio(spec; share = :funnel)
 close(handle)">Copy</button>
@@ -403,7 +403,7 @@ close(handle)">Copy</button>
 
 # Private to your Tailscale lab tailnet:
 handle = dag_studio(spec; share = :serve,
-                    room_path = "study_room.json")
+                    persist_path = "study_room.json")
 
 # Or share globally over HTTPS:
 # handle = dag_studio(spec; share = :funnel)
