@@ -428,7 +428,7 @@ close(handle)</code></pre>
           <p class="section-kicker">Parity, Benchmarks &amp; Dynamics</p>
           <h2>Reproducible Case Studies</h2>
           <p class="section-lead">
-            Each showcase verifies floating-point parity against an upstream reference on identical inputs, records warmed arm64 benchmarks, and embeds the problem in an explicit dynamical causal model.
+            Each showcase verifies floating-point parity against an upstream reference on identical inputs, records warmed benchmarks on the same machine, and embeds the problem in an explicit dynamical causal model. Speed ratios use Julia <code>--threads=1</code> against the serial reference for a like-for-like single-core comparison; where noted, a multi-thread Julia pass shows additional headroom on the same host.
           </p>
         </div>
 
@@ -499,6 +499,76 @@ close(handle)</code></pre>
                 <a href="https://simonab.github.io/CausalDynamics.jl/stable/showcases/#sugihara" target="_blank" rel="noopener">CausalDynamics Case Study</a>
                 <a href="https://simonab.github.io/CausalWorkbench.jl/dev/showcases/" target="_blank" rel="noopener">CausalWorkbench Case Study</a>
                 <a href="https://doi.org/10.1126/science.1227079" target="_blank" rel="noopener">Sugihara et al. (2012)</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 3: NHEFS / Hernán & Robins -->
+          <article class="case-card">
+            <div class="case-figures">
+              <img src="assets/nhefs_temporal_graph.svg" alt="Two-slice temporal transition for the NHEFS smoking-cessation and body-weight CDM">
+            </div>
+            <div class="case-body">
+              <div>
+                <p class="case-citation">Hernán &amp; Robins (2020, <em>What If</em> / NHEFS)</p>
+                <h3>Smoking Cessation, Weight Change &amp; Relapse Dynamics</h3>
+                <div class="case-metrics">
+                  <div class="metric-item">
+                    <span class="metric-val">2.94e-13</span>
+                    <span class="metric-lbl">IPW parity vs R (<code>N = 1,566</code>)</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">~11× / ~9×</span>
+                    <span class="metric-lbl">IPW / g-formula speedup</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">+3.5 vs +0.32 kg</span>
+                    <span class="metric-lbl">sustained quit vs pulse</span>
+                  </div>
+                </div>
+                <p class="case-summary">
+                  Matches textbook stabilised IPW (<code>+3.238 kg</code>) and linear g-formula (<code>+3.287 kg</code>) on the public NHEFS complete-case extract, then embeds an annual cessation–weight <code>DiscreteTimeCDM</code>: sustained abstinence raises mean weight by <code>+3.50 kg</code> by year 11 versus continued smoking, while a one-year quit pulse retains only <code>+0.32 kg</code> once smoking resumes.
+                </p>
+              </div>
+              <div class="case-links">
+                <a href="https://simonab.github.io/CausalTargeted.jl/dev/showcases/" target="_blank" rel="noopener">CausalTargeted Case Study</a>
+                <a href="https://simonab.github.io/CausalDynamics.jl/stable/showcases/#nhefs" target="_blank" rel="noopener">CausalDynamics Case Study</a>
+                <a href="https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/nhefs.html" target="_blank" rel="noopener">NHEFS extract</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 4: California Prop 99 -->
+          <article class="case-card">
+            <div class="case-figures">
+              <img src="assets/prop99_did_swig.svg" alt="Difference-in-differences factual DAG and SWIG for the California Proposition 99 contrast">
+            </div>
+            <div class="case-body">
+              <div>
+                <p class="case-citation">Abadie, Diamond &amp; Hainmueller (2010, <em>JASA</em>)</p>
+                <h3>Proposition 99: DiD, Synthetic California &amp; Parallel Trends</h3>
+                <div class="case-metrics">
+                  <div class="metric-item">
+                    <span class="metric-val">1.42e-14</span>
+                    <span class="metric-lbl">DiD ATT parity vs R</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">~15×</span>
+                    <span class="metric-lbl">synthetic-control fit speedup</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">−19.0 packs</span>
+                    <span class="metric-lbl">SC post-period gap</span>
+                  </div>
+                </div>
+                <p class="case-summary">
+                  Reproduces the California tobacco panel: the 1988-versus-2000 DiD ATT is <code>−26.811</code> packs (SE <code>2.157</code>) in both R and <code>run_did_2x2</code>, and a matching projected-gradient synthetic control recovers a 1989–2000 mean gap of <code>−18.997</code> packs (pre-treatment MSPE <code>2.91</code>; weights agree to <code>7e-12</code>).
+                </p>
+              </div>
+              <div class="case-links">
+                <a href="https://simonab.github.io/CausalTargeted.jl/dev/showcases/" target="_blank" rel="noopener">CausalTargeted Case Study</a>
+                <a href="https://doi.org/10.1198/jasa.2009.ap08746" target="_blank" rel="noopener">Abadie et al. (2010)</a>
+                <a href="https://raw.githubusercontent.com/synth-inference/synthdid/master/data/california_prop99.csv" target="_blank" rel="noopener">Panel CSV</a>
               </div>
             </div>
           </article>
