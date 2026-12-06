@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDCS — Causal Dynamics of Complex Systems</title>
+  <meta name="description" content="A modular Julia ecosystem for structural, dynamical, and targeted causal inference.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-mark">CDCS</span>
+        <span class="wordmark-sub">Causal Dynamics of Complex Systems</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#packages">Packages</a></li>
+          <li><a href="#workbench">Workbench</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#book">Book</a></li>
+          <li><a href="#cite">Cite</a></li>
+          <li>
+            <a class="nav-github" href="https://github.com/SimonAB/causal-dynamics-book" target="_blank" rel="noopener">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            Julia Ecosystem · General Registry
+          </div>
+          <h1>Causal Dynamics of Complex Systems</h1>
+          <p class="hero-subtitle">
+            A modular Julia ecosystem for structural, dynamical, and targeted causal inference.
+          </p>
+
+          <div class="install-box" aria-label="Julia package installation">
+            <div class="install-box-header">
+              <span>Julia REPL · Install all five packages</span>
+              <button type="button" class="copy-btn" data-copy="using Pkg; Pkg.add([&quot;CausalDynamics&quot;, &quot;CausalTargeted&quot;, &quot;CausalMediation&quot;, &quot;DAGMakie&quot;, &quot;CausalWorkbench&quot;])">Copy</button>
+            </div>
+            <div class="install-code-row">
+              <pre><code>using Pkg; Pkg.add(["CausalDynamics", "CausalTargeted", "CausalMediation", "DAGMakie", "CausalWorkbench"])</code></pre>
+            </div>
+          </div>
+
+          <div class="hero-ctas">
+            <a href="#packages" class="btn btn-primary">Explore packages</a>
+            <a href="https://simonab.github.io/causal-dynamics-book/" target="_blank" rel="noopener" class="btn btn-secondary">Read the book</a>
+            <a href="#case-studies" class="btn btn-secondary">Case studies</a>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="hero-visual-header">
+            <span>Graphical surgery &amp; identification</span>
+            <code>dagfigure_do_comparison(scm, Do(:A))</code>
+          </div>
+          <img src="assets/hero_dag_comparison.svg" alt="Side-by-side comparison of factual and intervened causal DAGs under Do(:A) rendered with DAGMakie and CausalDynamics">
+          <figcaption class="hero-visual-caption">
+            Shared <code>Do</code> intervention surgery rendered with <code>DAGMakie.jl</code> and <code>CausalDynamics.jl</code>: incoming edges to <code>A</code> are severed while preserving downstream mediation through <code>M</code> and adjustment on <code>W</code>.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Packages & Task Selector -->
+    <section id="packages" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Modular Stack</p>
+          <h2>Which package do I need?</h2>
+          <p class="section-lead">
+            Five focused packages on the Julia General registry span structural identification, discrete-time dynamics, targeted estimation, mediation, publication DAGs, and interactive studio inspection.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter packages by task">
+          <span class="filter-label">Task focus:</span>
+          <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All packages</button>
+          <button type="button" class="filter-pill" data-filter="identification" aria-pressed="false">Graphs &amp; identification</button>
+          <button type="button" class="filter-pill" data-filter="dynamics" aria-pressed="false">Dynamical CDMs &amp; filtering</button>
+          <button type="button" class="filter-pill" data-filter="estimation" aria-pressed="false">LMTP, spatial &amp; DiD</button>
+          <button type="button" class="filter-pill" data-filter="mediation" aria-pressed="false">Mediation &amp; CRT</button>
+          <button type="button" class="filter-pill" data-filter="visual" aria-pressed="false">DAG plots &amp; studio</button>
+        </div>
+
+        <div class="packages-grid" id="packages-grid">
+          <article class="pkg-card" data-tasks="identification dynamics">
+            <div>
+              <div class="pkg-top">
+                <h3 class="pkg-name">CausalDynamics.jl</h3>
+                <span class="pkg-version">v0.7.1 · General</span>
+              </div>
+              <div class="pkg-badges">
+                <span class="stratum-badge stratum-structural">Structural</span>
+                <span class="stratum-badge stratum-dynamical">Dynamical</span>
+              </div>
+              <p class="pkg-desc">
+                <code>@scm</code>, <code>Do</code>, <code>DiscreteTimeCDM</code>, state-space filtering &amp; counterfactuals, plus graphical identification certificates and temporal unrolling.
+              </p>
+            </div>
+            <div class="pkg-links">
+              <a href="https://simonab.github.io/CausalDynamics.jl/stable/" target="_blank" rel="noopener">Docs</a>
+              <a href="https://github.com/SimonAB/CausalDynamics.jl" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="pkg-card" data-tasks="estimation">
+            <div>
+              <div class="pkg-top">
+                <h3 class="pkg-name">CausalTargeted.jl</h3>
+                <span class="pkg-version">v0.6.1 · General</span>
+              </div>
+              <div class="pkg-badges">
+                <span class="stratum-badge stratum-observable">Observable</span>
+              </div>
+              <p class="pkg-desc">
+                LMTP, Super Learner, MSM, DiD, Bayesian g-computation, Spatial+ &amp; Conley HAC estimation with cross-fitted nuisance learners and diagnostics.
+              </p>
+            </div>
+            <div class="pkg-links">
+              <a href="https://simonab.github.io/CausalTargeted.jl/stable/" target="_blank" rel="noopener">Docs</a>
+              <a href="https://github.com/SimonAB/CausalTargeted.jl" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="pkg-card" data-tasks="mediation estimation">
+            <div>
+              <div class="pkg-top">
+                <h3 class="pkg-name">CausalMediation.jl</h3>
+                <span class="pkg-version">v0.3.3 · General</span>
+              </div>
+              <div class="pkg-badges">
+                <span class="stratum-badge stratum-observable">Observable</span>
+              </div>
+              <p class="pkg-desc">
+                Mediation EIF, post-exposure mediator–outcome confounding (<code>moc</code>), path-specific &amp; cluster-randomised mediation tied to identification certificates.
+              </p>
+            </div>
+            <div class="pkg-links">
+              <a href="https://simonab.github.io/CausalMediation.jl/stable/" target="_blank" rel="noopener">Docs</a>
+              <a href="https://github.com/SimonAB/CausalMediation.jl" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="pkg-card" data-tasks="visual identification">
+            <div>
+              <div class="pkg-top">
+                <h3 class="pkg-name">DAGMakie.jl</h3>
+                <span class="pkg-version">v0.4.7 · General</span>
+              </div>
+              <div class="pkg-badges">
+                <span class="stratum-badge stratum-visualisation">Visualisation</span>
+              </div>
+              <p class="pkg-desc">
+                <code>@dag</code>, publication DAG, lagged, and bidirected plotting, display-only <code>do(·)</code> surgery, and <code>tldraw</code> &amp; DAGitty interchange.
+              </p>
+            </div>
+            <div class="pkg-links">
+              <a href="https://simonab.github.io/DAGMakie.jl/stable/" target="_blank" rel="noopener">Docs</a>
+              <a href="https://github.com/SimonAB/DAGMakie.jl" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+
+          <article class="pkg-card" data-tasks="visual dynamics identification">
+            <div>
+              <div class="pkg-top">
+                <h3 class="pkg-name">CausalWorkbench.jl</h3>
+                <span class="pkg-version">v0.1.1 · General</span>
+              </div>
+              <div class="pkg-badges">
+                <span class="stratum-badge stratum-interactive">Interactive</span>
+              </div>
+              <p class="pkg-desc">
+                Interactive browser studio, temporal unrolling &amp; Time-Scrubber, shared-<code>U</code> simulation, data falsification, Quarto widgets &amp; shared rooms.
+              </p>
+            </div>
+            <div class="pkg-links">
+              <a href="https://simonab.github.io/CausalWorkbench.jl/stable/" target="_blank" rel="noopener">Docs</a>
+              <a href="https://github.com/SimonAB/CausalWorkbench.jl" target="_blank" rel="noopener">Repository</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="ecosystem-bridge-note">
+          <strong>Federated ecosystem bridges:</strong> Graphical backdoor/frontdoor search delegates to <a href="https://github.com/mschauer/CausalInference.jl" target="_blank" rel="noopener"><code>CausalInference.jl</code></a>, and point-treatment TMLE/CM/ATE estimation complements <a href="https://github.com/TARGENE/TMLE.jl" target="_blank" rel="noopener"><code>TMLE.jl</code></a> via thin interoperable bridges.
+        </p>
+      </div>
+    </section>
+
+    <!-- Visual Workbench & DAG Gallery -->
+    <section id="workbench" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">CausalWorkbench.jl &amp; DAGMakie.jl</p>
+          <h2>Visual Workbench &amp; Temporal DAG Gallery</h2>
+          <p class="section-lead">
+            Inspect discrete-time causal transitions in the browser with <code>dag_studio(...)</code>: scrub across time slices, verify transition edge parity against <code>unroll_temporal_dag</code>, and compare shared-<code>U</code> counterfactuals.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img src="assets/miguel_kremer_temporal_graph.svg" alt="Two-slice semi-annual helminth transmission and school attendance transition from Miguel and Kremer (2004)">
+            </div>
+            <div class="gallery-body">
+              <div>
+                <h3 class="gallery-title">Helminth Transmission &amp; Attendance (6-Month Step)</h3>
+                <p class="gallery-caption">
+                  Two-slice transition (<code>t = 1 → t = 2</code>) of the Miguel &amp; Kremer (2004) school deworming CDM linking neighbourhood MDA, latent environmental reservoir, infection prevalence, and attendance.
+                </p>
+              </div>
+              <div class="snippet-bar">
+                <code>CausalWorkbench.dag_studio(miguel_kremer_temporal_spec(); horizon=3)</code>
+                <button type="button" class="copy-btn snippet-copy" data-copy="CausalWorkbench.dag_studio(miguel_kremer_temporal_spec(); horizon=3)">Copy</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <div class="gallery-media">
+              <img src="assets/sugihara_temporal_graphs.svg" alt="Observationally equivalent direct-coupling and shared-latent-driver temporal transitions from Sugihara et al. (2012)">
+            </div>
+            <div class="gallery-body">
+              <div>
+                <h3 class="gallery-title">Direct Coupling vs Shared Latent Driver</h3>
+                <p class="gallery-caption">
+                  Observationally equivalent <code>t = 1 → t = 2</code> transitions from Sugihara et al. (2012) that diverge under pulse intervention (<code>0.56</code> lag-1 response under direct coupling vs <code>0.00</code> under shared <code>U</code>).
+                </p>
+              </div>
+              <div class="snippet-bar">
+                <code>CausalWorkbench.dag_studio(intervention_graph(false); horizon=3)</code>
+                <button type="button" class="copy-btn snippet-copy" data-copy="CausalWorkbench.dag_studio(intervention_graph(false); horizon=3)">Copy</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reproducible Case Studies -->
+    <section id="case-studies" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Parity, Benchmarks &amp; Dynamics</p>
+          <h2>Reproducible Case Studies</h2>
+          <p class="section-lead">
+            Each showcase verifies floating-point parity against an upstream reference on identical inputs, records warmed arm64 benchmarks, and embeds the problem in an explicit dynamical causal model.
+          </p>
+        </div>
+
+        <div class="cases-grid">
+          <!-- Case Study 1: Miguel & Kremer -->
+          <article class="case-card">
+            <div class="case-figures case-figures-split">
+              <img src="assets/miguel_kremer_parity_wcb.png" alt="Table IX R 4.6.1 and Julia 1.13.4 point-estimate parity and 999-draw wild cluster bootstrap distributions">
+              <img src="assets/miguel_kremer_cdm_trajectories.png" alt="Five-year paired shared-U counterfactual trajectories across five MDA schedules">
+            </div>
+            <div class="case-body">
+              <div>
+                <p class="case-citation">Miguel &amp; Kremer (2004, <em>Econometrica</em>)</p>
+                <h3>Deworming Externalities, Wild Cluster Bootstrap &amp; 5-Year Dynamics</h3>
+                <div class="case-metrics">
+                  <div class="metric-item">
+                    <span class="metric-val">1.45e-13</span>
+                    <span class="metric-lbl">parity vs R (<code>N = 56,496</code>)</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">23.85× / 29.56×</span>
+                    <span class="metric-lbl">WCB speedup (1t / 20t)</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">+9.7 / +10.7 pp</span>
+                    <span class="metric-lbl">bounce-back &amp; coord. gain</span>
+                  </div>
+                </div>
+                <p class="case-summary">
+                  Reproduces Table IX school-participation regressions across 75 clusters, audits the 2004 spillover coding discrepancy, and embeds PSDP baselines in a semi-annual <code>DiscreteTimeCDM</code> contrasting single-pulse reinfection bounce-back (<code>+9.66 pp</code>) with coordinated biannual MDA (<code>+10.72 pp</code> participation vs isolated local treatment).
+                </p>
+              </div>
+              <div class="case-links">
+                <a href="https://simonab.github.io/CausalTargeted.jl/stable/showcases/" target="_blank" rel="noopener">CausalTargeted Case Study</a>
+                <a href="https://simonab.github.io/CausalDynamics.jl/stable/showcases/#miguel-kremer" target="_blank" rel="noopener">CausalDynamics Case Study</a>
+                <a href="https://github.com/SimonAB/causal-dynamics-book/tree/main/scripts/showcases/miguel_kremer" target="_blank" rel="noopener">Scripts</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 2: Sugihara et al. -->
+          <article class="case-card">
+            <div class="case-figures">
+              <img src="assets/sugihara_ccm_scaling.png" alt="Convergent cross mapping parity and record-length scaling against cppEDM v1.15.4">
+            </div>
+            <div class="case-body">
+              <div>
+                <p class="case-citation">Sugihara et al. (2012, <em>Science</em>)</p>
+                <h3>Convergent Cross Mapping &amp; Observational Equivalence Under Intervention</h3>
+                <div class="case-metrics">
+                  <div class="metric-item">
+                    <span class="metric-val">5.55e-17</span>
+                    <span class="metric-lbl">parity vs <code>cppEDM</code> v1.15.4</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">2.87×</span>
+                    <span class="metric-lbl">warmed serial speedup</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">0.56 vs 0.00</span>
+                    <span class="metric-lbl">pulse response (<code>4.44e-16</code> factual)</span>
+                  </div>
+                </div>
+                <p class="case-summary">
+                  Verifies CCM parity on the California sardine–anchovy–SST dataset and synthetic scaling (<code>n = 128–512</code>) against <code>cppEDM</code>, then constructs two <code>DiscreteTimeCDM</code> models whose factual trajectories match to machine precision (<code>4.44e-16</code>) while diverging cleanly under <code>do(X₁₆₀ := X₁₆₀ + 1)</code>.
+                </p>
+              </div>
+              <div class="case-links">
+                <a href="https://simonab.github.io/CausalDynamics.jl/stable/showcases/#sugihara" target="_blank" rel="noopener">CausalDynamics Case Study</a>
+                <a href="https://simonab.github.io/CausalWorkbench.jl/stable/showcases/" target="_blank" rel="noopener">CausalWorkbench Case Study</a>
+                <a href="https://github.com/SimonAB/causal-dynamics-book/tree/main/scripts/showcases/sugihara" target="_blank" rel="noopener">Scripts</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Book & Citation -->
+    <section id="book" class="section section-alt">
+      <div class="container book-grid">
+        <div class="book-panel">
+          <p class="section-kicker">Companion Monograph</p>
+          <h2>Causal Dynamics of Complex Systems</h2>
+          <p class="section-lead">
+            The companion Quarto book develops causal inference for evolving biological and complex systems across three unified strata, with executable Julia examples backed by these five packages.
+          </p>
+          <ul class="strata-list">
+            <li><strong>Structural:</strong> graphs, structural causal mechanisms, identification certificates, and do-calculus.</li>
+            <li><strong>Dynamical:</strong> latent state evolution, feedback loops, state-space filtering, and counterfactual trajectories.</li>
+            <li><strong>Observable:</strong> measurement models, cross-fitted LMTP estimation, mediation, and uncertainty quantification.</li>
+          </ul>
+          <a href="https://simonab.github.io/causal-dynamics-book/" target="_blank" rel="noopener" class="btn btn-primary">Read the online book</a>
+        </div>
+
+        <div id="cite" class="cite-panel">
+          <p class="section-kicker">Repositories &amp; Citation</p>
+          <h2>Cite &amp; Contribute</h2>
+          <p class="section-lead">
+            Each package is developed openly on GitHub with Documenter manuals, reproducible stress suites, and BibTeX metadata.
+          </p>
+
+          <div class="bibtex-box">
+            <div class="bibtex-header">
+              <span>BibTeX</span>
+              <button type="button" class="copy-btn" data-copy="@book{babayan_cdcs,
+  author = {Babayan, Simon},
+  title  = {Causal Dynamics of Complex Systems},
+  year   = {2026},
+  url    = {https://simonab.github.io/causal-dynamics-book/}
+}">Copy</button>
+            </div>
+            <pre><code>@book{babayan_cdcs,
+  author = {Babayan, Simon},
+  title  = {Causal Dynamics of Complex Systems},
+  year   = {2026},
+  url    = {https://simonab.github.io/causal-dynamics-book/}
+}</code></pre>
+          </div>
+
+          <div class="repo-links-grid">
+            <a href="https://github.com/SimonAB/CausalDynamics.jl" target="_blank" rel="noopener">CausalDynamics.jl</a>
+            <a href="https://github.com/SimonAB/CausalTargeted.jl" target="_blank" rel="noopener">CausalTargeted.jl</a>
+            <a href="https://github.com/SimonAB/CausalMediation.jl" target="_blank" rel="noopener">CausalMediation.jl</a>
+            <a href="https://github.com/SimonAB/DAGMakie.jl" target="_blank" rel="noopener">DAGMakie.jl</a>
+            <a href="https://github.com/SimonAB/CausalWorkbench.jl" target="_blank" rel="noopener">CausalWorkbench.jl</a>
+            <a href="https://github.com/SimonAB/causal-dynamics-book" target="_blank" rel="noopener">Book &amp; Showcases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Causal Dynamics of Complex Systems (CDCS) · Julia Package Ecosystem</span>
+      <span>Self-contained static site · MIT / Open Research Tooling</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          if (!text) return;
+          navigator.clipboard.writeText(text).then(function () {
+            var orig = btn.textContent;
+            btn.textContent = 'Copied';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = orig;
+              btn.classList.remove('copied');
+            }, 1500);
+          });
+        });
+      });
+
+      var pills = document.querySelectorAll('.filter-pill');
+      var cards = document.querySelectorAll('#packages-grid .pkg-card');
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter');
+          pills.forEach(function (p) {
+            p.setAttribute('aria-pressed', p === pill ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var tasks = (card.getAttribute('data-tasks') || '').split(/\s+/);
+            var match = filter === 'all' || tasks.indexOf(filter) !== -1;
+            card.classList.toggle('is-dimmed', !match);
+            card.classList.toggle('is-highlighted', filter !== 'all' && match);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
