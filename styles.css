@@ -61,9 +61,9 @@ html[data-theme="dark"] {
   --ink: #e2e8f0;
   --ink-secondary: #cbd5e1;
   --ink-muted: #94a3b8;
-  --accent: #8fa3b8;
-  --accent-bright: #9eb0c2;
-  --accent-deep: #c5d0dc;
+  --accent: #6e8296;
+  --accent-bright: #8498ab;
+  --accent-deep: #b4c0cd;
   --accent-tint: #1a2433;
   --accent-border: #3d4f63;
   --border: #243044;
@@ -73,7 +73,7 @@ html[data-theme="dark"] {
   --header-bg: rgba(11, 18, 32, 0.92);
   --hero-top: #0f172a;
   --figure-bg: #f8fafc;
-  --on-accent: #0b1220;
+  --on-accent: #f1f5f9;
   --install-border: #334155;
   --install-muted: #94a3b8;
   --install-ink: #e2e8f0;
@@ -105,9 +105,9 @@ html[data-theme="dark"] {
     --ink: #e2e8f0;
     --ink-secondary: #cbd5e1;
     --ink-muted: #94a3b8;
-    --accent: #8fa3b8;
-    --accent-bright: #9eb0c2;
-    --accent-deep: #c5d0dc;
+    --accent: #6e8296;
+    --accent-bright: #8498ab;
+    --accent-deep: #b4c0cd;
     --accent-tint: #1a2433;
     --accent-border: #3d4f63;
     --border: #243044;
@@ -117,7 +117,7 @@ html[data-theme="dark"] {
     --header-bg: rgba(11, 18, 32, 0.92);
     --hero-top: #0f172a;
     --figure-bg: #f8fafc;
-    --on-accent: #0b1220;
+    --on-accent: #f1f5f9;
     --install-border: #334155;
     --install-muted: #94a3b8;
     --install-ink: #e2e8f0;
@@ -340,9 +340,28 @@ html[data-theme="dark"] .theme-toggle .icon-sun {
   display: block;
 }
 
+html[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
 html[data-theme="light"] .theme-toggle .icon-moon,
 html:not([data-theme]) .theme-toggle .icon-moon {
   display: block;
+}
+
+html[data-theme="light"] .theme-toggle .icon-sun,
+html:not([data-theme]) .theme-toggle .icon-sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
+  }
+
+  html:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -486,12 +505,12 @@ html:not([data-theme]) .theme-toggle .icon-moon {
 }
 
 .btn-primary {
-  background-color: var(--accent-deep);
+  background-color: var(--accent);
   color: var(--on-accent);
 }
 
 .btn-primary:hover {
-  background-color: var(--accent);
+  background-color: var(--accent-bright);
   color: var(--on-accent);
 }
 
@@ -628,8 +647,8 @@ html:not([data-theme]) .theme-toggle .icon-moon {
 }
 
 .filter-pill[aria-pressed="true"] {
-  background-color: var(--accent-deep);
-  border-color: var(--accent-deep);
+  background-color: var(--accent);
+  border-color: var(--accent);
   color: var(--on-accent);
 }
 
