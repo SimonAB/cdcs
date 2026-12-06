@@ -78,7 +78,7 @@
           </div>
           <img src="assets/hero_dag_comparison.svg" alt="Side-by-side comparison of factual and intervened causal DAGs under Do(:A) rendered with DAGMakie and CausalDynamics">
           <figcaption class="hero-visual-caption">
-            Shared <code>Do</code> intervention surgery rendered with <code>DAGMakie.jl</code> and <code>CausalDynamics.jl</code>: incoming edges to <code>A</code> are severed while preserving downstream mediation through <code>M</code> and adjustment on <code>W</code>.
+            Pearl’s canonical backdoor-and-mediation DAG (<em>Causality</em>, Fig. 3.1) under <code>Do(:A)</code> surgery rendered with <code>DAGMakie.jl</code> and <code>CausalDynamics.jl</code>: incoming confounding edges from <code>Z₁</code> and <code>W</code> into <code>A</code> are severed while preserving downstream mediation through <code>M</code>.
           </figcaption>
         </figure>
       </div>
@@ -261,10 +261,10 @@ dagfigure(g)">Copy Julia</button>
             <pre class="syntax-code"><code><span class="kw">using</span> CausalDynamics, DataFrames
 
 scm = <span class="mac">@scm</span> <span class="kw">begin</span>
-    W = u
-    A = 0.6 * W + u
-    M = 0.5 * A + u
-    Y = 0.8 * M + 0.4 * W + u
+    W := u
+    A := 0.6 * W + u
+    M := 0.5 * A + u
+    Y := 0.8 * M + 0.4 * W + u
 <span class="kw">end</span>
 
 cf = intervene(scm, Do(:A =&gt; 1.0))
@@ -273,10 +273,10 @@ df = rand(cf, 2_000)</code></pre>
               <span>Compile-time closures · zero <code>eval</code></span>
               <button type="button" class="copy-btn" data-copy="using CausalDynamics, DataFrames
 scm = @scm begin
-    W = u
-    A = 0.6 * W + u
-    M = 0.5 * A + u
-    Y = 0.8 * M + 0.4 * W + u
+    W := u
+    A := 0.6 * W + u
+    M := 0.5 * A + u
+    Y := 0.8 * M + 0.4 * W + u
 end
 cf = intervene(scm, Do(:A => 1.0))
 df = rand(cf, 2_000)">Copy Julia</button>
@@ -374,6 +374,42 @@ P(Y_{A=1} \mid A = 0, Y = y)">Copy LaTeX</button>
               </div>
             </div>
           </article>
+        </div>
+
+        <div class="tailscale-callout">
+          <div>
+            <p class="section-kicker">Private Hosting · Global Sharing</p>
+            <h3>Self-hosted collaborative DAG rooms via Tailscale</h3>
+            <p>
+              Run <code>CausalWorkbench.jl</code> on your own workstation or lab server—cohorts, unreleased study designs, and JSON room histories never leave your machine. Share live multi-editor DAG sessions privately across your research group or globally over HTTPS with a single keyword argument.
+            </p>
+            <div class="tailscale-modes">
+              <span class="tailscale-mode">share = :local · workstation only</span>
+              <span class="tailscale-mode">share = :serve · private lab tailnet</span>
+              <span class="tailscale-mode">share = :funnel · public HTTPS link</span>
+            </div>
+            <a href="https://simonab.github.io/CausalWorkbench.jl/dev/shared_rooms/" target="_blank" rel="noopener" style="font-size: 0.86rem; font-weight: 600;">Read the Self-Hosted Rooms &amp; Tailscale guide →</a>
+          </div>
+          <div class="tailscale-code">
+            <div class="bibtex-header">
+              <span>Live multi-editor room</span>
+              <button type="button" class="copy-btn" data-copy="using CausalWorkbench
+handle = dag_studio(spec; share = :serve, room_path = &quot;study_room.json&quot;)
+# Or share globally over HTTPS for a workshop:
+# handle = dag_studio(spec; share = :funnel)
+close(handle)">Copy</button>
+            </div>
+            <pre><code>using CausalWorkbench
+
+# Private to your Tailscale lab tailnet:
+handle = dag_studio(spec; share = :serve,
+                    room_path = "study_room.json")
+
+# Or share globally over HTTPS:
+# handle = dag_studio(spec; share = :funnel)
+
+close(handle)</code></pre>
+          </div>
         </div>
       </div>
     </section>
