@@ -209,6 +209,124 @@
       </div>
     </section>
 
+    <!-- Expressive Syntax & Mathematical Semantics -->
+    <section id="syntax" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Authoring &amp; Equations</p>
+          <h2>Graphs, mechanisms, and mathematical semantics</h2>
+          <p class="section-lead">
+            Author structure-only diagrams with <code>@dag</code>, add executable mechanisms and interventions with <code>@scm</code> and <code>Do</code>, and export exact structural equations and LaTeX directly from Graph Studio.
+          </p>
+        </div>
+
+        <div class="syntax-grid">
+          <!-- Card 1: @dag -->
+          <article class="syntax-card">
+            <div class="syntax-card-header">
+              <span>Structure &amp; Time Lags</span>
+              <span class="syntax-card-tag">DAGMakie.jl</span>
+            </div>
+            <pre class="syntax-code"><code><span class="kw">using</span> DAGMakie
+
+g = <span class="mac">@dag</span> <span class="kw">begin</span>
+    W → A → M → Y
+    W → Y
+    A ↔ Y           <span class="cm"># unobserved confounding</span>
+    Y(t) → A(t+1)   <span class="cm"># discrete-time feedback</span>
+    exposure = A; outcome = Y
+<span class="kw">end</span>
+
+dagfigure(g)</code></pre>
+            <div class="syntax-footer">
+              <span>Supports <code>→</code>, <code>&lt;-&gt;</code>, and rolled lags</span>
+              <button type="button" class="copy-btn" data-copy="using DAGMakie
+g = @dag begin
+    W → A → M → Y
+    W → Y
+    A ↔ Y
+    Y(t) → A(t+1)
+    exposure = A; outcome = Y
+end
+dagfigure(g)">Copy Julia</button>
+            </div>
+          </article>
+
+          <!-- Card 2: @scm & Do -->
+          <article class="syntax-card">
+            <div class="syntax-card-header">
+              <span>Mechanisms &amp; Do-Surgery</span>
+              <span class="syntax-card-tag">CausalDynamics.jl</span>
+            </div>
+            <pre class="syntax-code"><code><span class="kw">using</span> CausalDynamics, DataFrames
+
+scm = <span class="mac">@scm</span> <span class="kw">begin</span>
+    W = u
+    A = 0.6 * W + u
+    M = 0.5 * A + u
+    Y = 0.8 * M + 0.4 * W + u
+<span class="kw">end</span>
+
+cf = intervene(scm, Do(:A =&gt; 1.0))
+df = rand(cf, 2_000)</code></pre>
+            <div class="syntax-footer">
+              <span>Compile-time closures · zero <code>eval</code></span>
+              <button type="button" class="copy-btn" data-copy="using CausalDynamics, DataFrames
+scm = @scm begin
+    W = u
+    A = 0.6 * W + u
+    M = 0.5 * A + u
+    Y = 0.8 * M + 0.4 * W + u
+end
+cf = intervene(scm, Do(:A => 1.0))
+df = rand(cf, 2_000)">Copy Julia</button>
+            </div>
+          </article>
+
+          <!-- Card 3: Native MathML + LaTeX -->
+          <article class="syntax-card">
+            <div class="syntax-card-header">
+              <span>Structural Equations &amp; LaTeX</span>
+              <span class="syntax-card-tag">Studio MathML / TeX</span>
+            </div>
+            <div class="math-panel">
+              <div class="math-row">
+                <span class="math-row-label">Structural Equations (SCM)</span>
+                <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <msub><mi>Y</mi><mi>t</mi></msub>
+                  <mo>=</mo>
+                  <msub><mi>f</mi><mi>Y</mi></msub>
+                  <mo>(</mo><msub><mi>M</mi><mi>t</mi></msub><mo>,</mo><msub><mi>W</mi><mi>t</mi></msub><mo>,</mo><msub><mi>U</mi><mrow><mi>Y</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>)</mo>
+                </math>
+              </div>
+              <div class="math-row">
+                <span class="math-row-label">Interventional Expectation</span>
+                <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mi>&#x1D53C;</mi><mo>[</mo><mi>Y</mi><mo>|</mo><mi>do</mi><mo>(</mo><mi>A</mi><mo>=</mo><mi>a</mi><mo>)</mo><mo>]</mo>
+                  <mo>=</mo>
+                  <munder><mo>&#x2211;</mo><mi>w</mi></munder>
+                  <mi>&#x1D53C;</mi><mo>[</mo><mi>Y</mi><mo>|</mo><mi>a</mi><mo>,</mo><mi>w</mi><mo>]</mo>
+                  <mi>P</mi><mo>(</mo><mi>w</mi><mo>)</mo>
+                </math>
+              </div>
+              <div class="math-row">
+                <span class="math-row-label">Counterfactual Distribution</span>
+                <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML">
+                  <mi>P</mi><mo>(</mo><msub><mi>Y</mi><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow></msub><mo>|</mo><mi>A</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo>)</mo>
+                </math>
+              </div>
+            </div>
+            <div class="syntax-footer">
+              <span>Rendered live in Graph Studio</span>
+              <button type="button" class="copy-btn" data-copy="Y_t = f_Y(M_t, W_t, U_{Y,t})
+\mathbb{E}[Y \mid \operatorname{do}(A = a)] = \sum_w \mathbb{E}[Y \mid A = a, W = w]\, P(W = w)
+P(Y_{A=1} \mid A = 0, Y = y)">Copy LaTeX</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Visual Workbench & DAG Gallery -->
     <section id="workbench" class="section section-alt">
       <div class="container">
