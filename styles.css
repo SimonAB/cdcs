@@ -815,7 +815,7 @@ html:not([data-theme]) .theme-toggle .icon-moon {
   margin: 0;
   padding: 16px;
   background-color: var(--code-bg);
-  color: #e2e8f0;
+  color: var(--code-ink);
   font-size: 0.8rem;
   line-height: 1.58;
   overflow-x: auto;
@@ -1024,7 +1024,7 @@ html:not([data-theme]) .theme-toggle .icon-moon {
 
 .tailscale-code {
   background-color: var(--code-bg);
-  color: #e2e8f0;
+  color: var(--code-ink);
   border-radius: var(--radius-sm);
   padding: 14px;
 }
