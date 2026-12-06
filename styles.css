@@ -765,7 +765,7 @@ div[id] {
 .gallery-card {
   display: flex;
   flex-direction: column;
-  background-color: var(--bg);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -839,7 +839,7 @@ div[id] {
 .tailscale-callout {
   margin-top: 24px;
   padding: 22px 24px;
-  background-color: var(--bg);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent-deep);
   border-radius: var(--radius);
@@ -1023,7 +1023,7 @@ div[id] {
 
 .book-panel,
 .cite-panel {
-  background-color: var(--bg);
+  background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
