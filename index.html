@@ -27,6 +27,7 @@
       </a>
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
+          <li><a href="#architecture">Framework</a></li>
           <li><a href="#packages">Packages</a></li>
           <li><a href="#syntax">Syntax</a></li>
           <li><a href="#workbench">Workbench</a></li>
@@ -93,6 +94,64 @@
       </div>
     </section>
 
+    <!-- Framework: Three Strata x PCH -->
+    <section id="architecture" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Conceptual Framework</p>
+          <h2>Three strata, three causal levels</h2>
+          <p class="section-lead">
+            CDCS separates modelling roles across three strata — <strong>Structural</strong>, <strong>Dynamical</strong>, and <strong>Observable</strong> — and enforces Pearl’s Causal Hierarchy across them with typed certificates.
+          </p>
+        </div>
+
+        <div class="strata-strip" aria-label="CDCS three strata overview">
+          <div class="stratum-card">
+            <div class="stratum-card-head">
+              <span class="stratum-badge stratum-structural">Structural</span>
+              <span class="pkg-version">L1 – L3</span>
+            </div>
+            <p class="stratum-question">What can influence what?</p>
+            <p class="stratum-detail">
+              Author assumptions with <code>@dag</code>, certify identifiability via <code>identify</code> and <code>AbstractCausalCertificate</code>, and plot display-only <code>do(·)</code> surgery.
+            </p>
+          </div>
+          <div class="stratum-card">
+            <div class="stratum-card-head">
+              <span class="stratum-badge stratum-dynamical">Dynamical</span>
+              <span class="pkg-version">L1 – L3</span>
+            </div>
+            <p class="stratum-question">How do latent states unfold?</p>
+            <p class="stratum-detail">
+              Simulate <code>@scm</code> equations, discrete/continuous CDMs, lagged feedback unrollings, and shared-<code>U</code> counterfactual trajectories.
+            </p>
+          </div>
+          <div class="stratum-card">
+            <div class="stratum-card-head">
+              <span class="stratum-badge stratum-observable">Observable</span>
+              <span class="pkg-version">L2 · L2–L3</span>
+            </div>
+            <p class="stratum-question">What is estimable from finite data?</p>
+            <p class="stratum-detail">
+              Cross explicit measurement, selection, and transition bridges into targeted LMTP, hurdle, permutation, and mediation estimators with honest <code>inference_status</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="strata-pch-note">
+          <div class="pch-levels" aria-label="Pearl's Causal Hierarchy levels">
+            <strong>Pearl’s Causal Hierarchy (PCH):</strong>
+            <span class="pch-pill"><code>L1</code> Association <em>(seeing: P(Y | X))</em></span>
+            <span class="pch-pill"><code>L2</code> Intervention <em>(doing: P(Y | do(X)))</em></span>
+            <span class="pch-pill"><code>L3</code> Counterfactual <em>(imagining: P(Y<sub>x</sub> | X′, Y′))</em></span>
+          </div>
+          <p class="pch-summary">
+            Climbing from L1 to L2 or L3 requires structural assumptions, not more data alone. <code>CausalDynamics.jl</code> owns the <em>forward</em> laws and typed certificates (<code>AbstractCausalCertificate</code>) across all three strata; <code>CausalTargeted.jl</code> and <code>CausalMediation.jl</code> own the <em>inverse</em> statistical problem in the Observable stratum. See the <a href="https://github.com/SimonAB/causal-dynamics-book/blob/main/packages/DESIGN_PRINCIPLES.md#strata--pch--packages" target="_blank" rel="noopener">Strata × PCH × Packages map</a> or the <a href="https://simonab.github.io/causal-dynamics-book/" target="_blank" rel="noopener">CDCS book</a> for conceptual depth.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Packages & Task Selector -->
     <section id="packages" class="section">
       <div class="container">
@@ -100,7 +159,7 @@
           <p class="section-kicker">Modular Stack</p>
           <h2>Which package do I need?</h2>
           <p class="section-lead">
-            Five focused packages on the Julia General registry span structural identification, discrete-time dynamics, targeted estimation, mediation, publication DAGs, and interactive studio inspection.
+            Five focused packages on the Julia General registry map cleanly onto the strata above — filter by task to jump straight to the right documentation.
           </p>
         </div>
 
@@ -119,14 +178,15 @@
             <div>
               <div class="pkg-top">
                 <h3 class="pkg-name">CausalDynamics.jl</h3>
-                <span class="pkg-version">v0.7.1 · General</span>
+                <span class="pkg-version">v0.8.2 · General</span>
               </div>
               <div class="pkg-badges">
                 <span class="stratum-badge stratum-structural">Structural</span>
                 <span class="stratum-badge stratum-dynamical">Dynamical</span>
+                <span class="stratum-badge stratum-observable">Observable bridges</span>
               </div>
               <p class="pkg-desc">
-                <code>@scm</code>, <code>Do</code>, <code>DiscreteTimeCDM</code>, state-space filtering &amp; counterfactuals, plus graphical identification certificates and temporal unrolling.
+                Forward models &amp; certificates: <code>@scm</code>, <code>Do</code>, <code>DiscreteTimeCDM</code>, name-first <code>identify</code>, <code>AbstractCausalCertificate</code>, selection/missingness recoverability, and irregular-transition panels.
               </p>
             </div>
             <div class="pkg-links">
@@ -139,13 +199,13 @@
             <div>
               <div class="pkg-top">
                 <h3 class="pkg-name">CausalTargeted.jl</h3>
-                <span class="pkg-version">v0.6.1 · General</span>
+                <span class="pkg-version">v0.9.0 · General</span>
               </div>
               <div class="pkg-badges">
-                <span class="stratum-badge stratum-observable">Observable</span>
+                <span class="stratum-badge stratum-observable">Observable · L2</span>
               </div>
               <p class="pkg-desc">
-                LMTP, Super Learner, MSM, DiD, Bayesian g-computation, Spatial+ &amp; Conley HAC estimation with cross-fitted nuisance learners and diagnostics.
+                Certificate-gated LMTP (analytic IPCW EIF), Super Learner, MSM, DiD, Bayesian cluster g-computation &amp; log-normal hurdles, blocked cluster permutation, and selection/transition bridges.
               </p>
             </div>
             <div class="pkg-links">
@@ -161,10 +221,10 @@
                 <span class="pkg-version">v0.3.3 · General</span>
               </div>
               <div class="pkg-badges">
-                <span class="stratum-badge stratum-observable">Observable</span>
+                <span class="stratum-badge stratum-observable">Observable · L2–L3</span>
               </div>
               <p class="pkg-desc">
-                Mediation EIF, post-exposure mediator–outcome confounding (<code>moc</code>), path-specific &amp; cluster-randomised mediation tied to identification certificates.
+                Mediation EIF separating L3 <code>NaturalMediation</code> from L2 <code>InterventionalMediation</code> under post-exposure confounding (<code>moc</code>), plus path-specific &amp; cluster-randomised mediation.
               </p>
             </div>
             <div class="pkg-links">
@@ -180,10 +240,11 @@
                 <span class="pkg-version">v0.4.7 · General</span>
               </div>
               <div class="pkg-badges">
+                <span class="stratum-badge stratum-structural">Structural</span>
                 <span class="stratum-badge stratum-visualisation">Visualisation</span>
               </div>
               <p class="pkg-desc">
-                <code>@dag</code>, publication DAG, lagged, and bidirected plotting, display-only <code>do(·)</code> surgery, and <code>tldraw</code> &amp; DAGitty interchange.
+                <code>@dag</code>, publication DAG, lagged, and bidirected plotting, display-only <code>do(·)</code> surgery, base <code>dag_studio</code>, and <code>tldraw</code> &amp; DAGitty interchange.
               </p>
             </div>
             <div class="pkg-links">
@@ -196,13 +257,13 @@
             <div>
               <div class="pkg-top">
                 <h3 class="pkg-name">CausalWorkbench.jl</h3>
-                <span class="pkg-version">v0.1.1 · General</span>
+                <span class="pkg-version">v0.2.0 · General</span>
               </div>
               <div class="pkg-badges">
-                <span class="stratum-badge stratum-interactive">Interactive</span>
+                <span class="stratum-badge stratum-interactive">Cross-stratum · Interactive</span>
               </div>
               <p class="pkg-desc">
-                Interactive browser studio, temporal unrolling &amp; Time-Scrubber, shared-<code>U</code> simulation, data falsification, Quarto widgets &amp; shared rooms.
+                Interactive browser lens uniting <code>@dag</code> editing, temporal unrolling &amp; exact pre-unrolled DAGs, shared-<code>U</code> sparklines, data falsification, Quarto widgets &amp; shared Tailscale rooms.
               </p>
             </div>
             <div class="pkg-links">
@@ -276,10 +337,11 @@ scm = <span class="mac">@scm</span> <span class="kw">begin</span>
     Y := 0.8 * M + 0.4 * W + u
 <span class="kw">end</span>
 
+id = identify(scm, TotalEffectQuery(:A, :Y))
 cf = intervene(scm, Do(:A =&gt; 1.0))
 df = rand(cf, 2_000)</code></pre>
             <div class="syntax-footer">
-              <span>Compile-time closures · zero <code>eval</code></span>
+              <span>Compile-time closures · name-first <code>identify</code></span>
               <button type="button" class="copy-btn" data-copy="using CausalDynamics, DataFrames
 scm = @scm begin
     W := u
@@ -287,6 +349,7 @@ scm = @scm begin
     M := 0.5 * A + u
     Y := 0.8 * M + 0.4 * W + u
 end
+id = identify(scm, TotalEffectQuery(:A, :Y))
 cf = intervene(scm, Do(:A => 1.0))
 df = rand(cf, 2_000)">Copy Julia</button>
             </div>
@@ -603,13 +666,15 @@ close(handle)</code></pre>
           <p class="section-kicker">Draft Monograph</p>
           <h2>Causal Dynamics of Complex Systems</h2>
           <p class="section-lead">
-            The companion Quarto book develops causal inference for evolving biological and complex systems across three unified strata, with executable Julia examples backed by these five packages.
+            The companion Quarto monograph develops the conceptual foundations, mathematical derivations, and worked biological examples behind these five Julia packages.
           </p>
-          <ul class="strata-list">
-            <li><strong>Structural:</strong> graphs, structural causal mechanisms, identification certificates, and do-calculus.</li>
-            <li><strong>Dynamical:</strong> latent state evolution, feedback loops, state-space filtering, and counterfactual trajectories.</li>
-            <li><strong>Observable:</strong> measurement models, cross-fitted LMTP estimation, mediation, and uncertainty quantification.</li>
-          </ul>
+          <p class="pkg-desc">
+            While each package manual stays concise and operational, the book explores the three strata in depth — from graphical identification and processual foundations to state-space filtering, targeted estimation, and field-study designs.
+          </p>
+          <div class="hero-ctas" style="margin-top: 16px;">
+            <a href="https://simonab.github.io/causal-dynamics-book/" target="_blank" rel="noopener" class="btn btn-primary">Read the draft book</a>
+            <a href="https://simonab.github.io/causal-dynamics-book/concept-reference-tables.html" target="_blank" rel="noopener" class="btn btn-secondary">Concept reference tables</a>
+          </div>
         </div>
 
         <div id="cite" class="cite-panel">
