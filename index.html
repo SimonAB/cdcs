@@ -9,14 +9,14 @@
   <meta property="og:title" content="CDCS — Causal Dynamics of Complex Systems">
   <meta property="og:description" content="A modular Julia ecosystem for structural, dynamical, and targeted causal inference across five registered packages.">
   <meta property="og:url" content="https://simonab.github.io/cdcs/">
-  <meta property="og:image" content="https://simonab.github.io/cdcs/assets/cdm-preview.png">
+  <meta property="og:image" content="https://simonab.github.io/cdcs/assets/cdm-preview.png?v=2">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Causal dynamical model diagram. A latent state evolves through three time steps and produces an observation at each step. An intervention acts on the final transition.">
+  <meta property="og:image:alt" content="Three successive latent states each generate an observation. The action set by intervention affects the final state transition.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://simonab.github.io/cdcs/assets/cdm-preview.png">
-  <meta name="twitter:image:alt" content="Causal dynamical model diagram. A latent state evolves through three time steps and produces an observation at each step. An intervention acts on the final transition.">
+  <meta name="twitter:image" content="https://simonab.github.io/cdcs/assets/cdm-preview.png?v=2">
+  <meta name="twitter:image:alt" content="Three successive latent states each generate an observation. The action set by intervention affects the final state transition.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="assets/cdcs_logo.svg">
   <link rel="stylesheet" href="styles.css">
@@ -86,12 +86,12 @@
 
         <figure class="hero-visual">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/cdm-preview-dark.png">
-            <img src="assets/cdm-preview.png" width="1200" height="630" alt="Three successive latent states, each linked to its own observation. The intervention do(Aₜ = a) affects the transition to Xₜ₊₁.">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/cdm-preview-dark.png?v=2">
+            <img src="assets/cdm-preview.png?v=2" width="1200" height="630" alt="Three successive latent states each generate an observation. Setting the action Aₜ to a affects the transition from Xₜ to Xₜ₊₁.">
           </picture>
           <figcaption class="hero-visual-caption">
-            A causal dynamical model links interventions, state evolution and observations.
-            <a href="https://simonab.github.io/causal-dynamics-book/part-observable/28-cdms-unified.html">Read the CDM chapter</a>.
+            A causal dynamical model under an intervention that sets the action. The diagram omits context and noise inputs.
+            <a href="https://simonab.github.io/causal-dynamics-book/part-observable/28-cdms-unified.html#cdms-as-a-unified-generative-model">Read the CDM chapter</a>.
           </figcaption>
         </figure>
       </div>
