@@ -9,13 +9,13 @@
   <meta property="og:title" content="CDCS — Causal Dynamics of Complex Systems">
   <meta property="og:description" content="A modular Julia ecosystem for structural, dynamical, and targeted causal inference across five registered packages.">
   <meta property="og:url" content="https://simonab.github.io/cdcs/">
-  <meta property="og:image" content="https://simonab.github.io/cdcs/assets/helminth-preview.png">
+  <meta property="og:image" content="https://simonab.github.io/cdcs/assets/helminth-preview.png?v=2">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Two successive six-month steps in the Miguel–Kremer model, showing how local and nearby deworming affect helminth transmission, the latent egg reservoir and school attendance.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://simonab.github.io/cdcs/assets/helminth-preview.png">
+  <meta name="twitter:image" content="https://simonab.github.io/cdcs/assets/helminth-preview.png?v=2">
   <meta name="twitter:image:alt" content="Two successive six-month steps in the Miguel–Kremer model, showing how local and nearby deworming affect helminth transmission, the latent egg reservoir and school attendance.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="assets/cdcs_logo.svg">
@@ -53,44 +53,34 @@
 
     <!-- Hero -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="hero-eyebrow">
-            <svg class="julia-dots" width="16" height="15" viewBox="0 0 26 24" aria-hidden="true">
-              <circle cx="13" cy="6.2" r="4.6" fill="#60AD51" stroke="#389826" stroke-width="1.6"/>
-              <circle cx="6.6" cy="17.2" r="4.6" fill="#D5635C" stroke="#CB3C33" stroke-width="1.6"/>
-              <circle cx="19.4" cy="17.2" r="4.6" fill="#AA79C1" stroke="#9558B2" stroke-width="1.6"/>
-            </svg>
-            <a href="https://julialang.org/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Julia</a> Ecosystem · General Registry
-          </div>
-          <h1>Causal Dynamics of Complex Systems</h1>
-          <p class="hero-subtitle">
-            A modular <a href="https://julialang.org/" target="_blank" rel="noopener">Julia</a> ecosystem for structural, dynamical, and targeted causal inference.
-          </p>
+      <div class="container">
+        <div class="hero-eyebrow">
+          <svg class="julia-dots" width="16" height="15" viewBox="0 0 26 24" aria-hidden="true">
+            <circle cx="13" cy="6.2" r="4.6" fill="#60AD51" stroke="#389826" stroke-width="1.6"/>
+            <circle cx="6.6" cy="17.2" r="4.6" fill="#D5635C" stroke="#CB3C33" stroke-width="1.6"/>
+            <circle cx="19.4" cy="17.2" r="4.6" fill="#AA79C1" stroke="#9558B2" stroke-width="1.6"/>
+          </svg>
+          <a href="https://julialang.org/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">Julia</a> Ecosystem · General Registry
+        </div>
+        <h1>Causal Dynamics of Complex Systems</h1>
+        <p class="hero-subtitle">
+          A modular <a href="https://julialang.org/" target="_blank" rel="noopener">Julia</a> ecosystem for structural, dynamical, and targeted causal inference.
+        </p>
 
-          <div class="install-box" aria-label="Julia package installation">
-            <div class="install-box-header">
-              <span>Julia REPL · Install all five packages · <a href="https://julialang.org/downloads/" target="_blank" rel="noopener" style="color: #38bdf8; text-decoration: underline;">New to Julia?</a></span>
-              <button type="button" class="copy-btn" data-copy="using Pkg; Pkg.add([&quot;CausalDynamics&quot;, &quot;CausalTargeted&quot;, &quot;CausalMediation&quot;, &quot;DAGMakie&quot;, &quot;CausalWorkbench&quot;])">Copy</button>
-            </div>
-            <div class="install-code-row">
-              <pre><code>using Pkg; Pkg.add(["CausalDynamics", "CausalTargeted", "CausalMediation", "DAGMakie", "CausalWorkbench"])</code></pre>
-            </div>
+        <div class="install-box" aria-label="Julia package installation">
+          <div class="install-box-header">
+            <span>Julia REPL · Install all five packages · <a href="https://julialang.org/downloads/" target="_blank" rel="noopener" style="color: #38bdf8; text-decoration: underline;">New to Julia?</a></span>
+            <button type="button" class="copy-btn" data-copy="using Pkg; Pkg.add([&quot;CausalDynamics&quot;, &quot;CausalTargeted&quot;, &quot;CausalMediation&quot;, &quot;DAGMakie&quot;, &quot;CausalWorkbench&quot;])">Copy</button>
           </div>
-
-          <div class="hero-ctas">
-            <a href="#packages" class="btn btn-primary">Explore packages</a>
-            <a href="#case-studies" class="btn btn-secondary">Case studies</a>
+          <div class="install-code-row">
+            <pre><code>using Pkg; Pkg.add(["CausalDynamics", "CausalTargeted", "CausalMediation", "DAGMakie", "CausalWorkbench"])</code></pre>
           </div>
         </div>
 
-        <figure class="hero-visual">
-          <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/helminth-preview-dark.png">
-            <img src="assets/helminth-preview.png" width="1200" height="630" alt="Two successive six-month steps in the Miguel–Kremer model, showing how local and nearby deworming affect helminth transmission, the latent egg reservoir and school attendance.">
-          </picture>
-          <figcaption class="hero-visual-caption">A causal dynamical model under an intervention.</figcaption>
-        </figure>
+        <div class="hero-ctas">
+          <a href="#packages" class="btn btn-primary">Explore packages</a>
+          <a href="#case-studies" class="btn btn-secondary">Case studies</a>
+        </div>
       </div>
     </section>
 
@@ -415,7 +405,7 @@ P(Y_{A=1} \mid A = 0, Y = y)">Copy LaTeX</button>
             <div class="gallery-media">
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcset="assets/miguel_kremer_temporal_graph_dark.svg">
-                <img src="assets/miguel_kremer_temporal_graph.svg" alt="Two-slice semi-annual helminth transmission and school attendance transition from Miguel and Kremer (2004)">
+                <img src="assets/helminth-preview.png?v=2" width="1200" height="630" alt="Two-slice semi-annual helminth transmission and school attendance transition from Miguel and Kremer (2004)">
               </picture>
             </div>
             <div class="gallery-body">
