@@ -9,8 +9,14 @@
   <meta property="og:title" content="CDCS — Causal Dynamics of Complex Systems">
   <meta property="og:description" content="A modular Julia ecosystem for structural, dynamical, and targeted causal inference across five registered packages.">
   <meta property="og:url" content="https://simonab.github.io/cdcs/">
-  <meta property="og:image" content="https://simonab.github.io/cdcs/assets/miguel_kremer_cdm_trajectories.png">
+  <meta property="og:image" content="https://simonab.github.io/cdcs/assets/cdm-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Causal dynamical model diagram. A latent state evolves through three time steps and produces an observation at each step. An intervention acts on the final transition.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simonab.github.io/cdcs/assets/cdm-preview.png">
+  <meta name="twitter:image:alt" content="Causal dynamical model diagram. A latent state evolves through three time steps and produces an observation at each step. An intervention acts on the final transition.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" type="image/svg+xml" href="assets/cdcs_logo.svg">
   <link rel="stylesheet" href="styles.css">
@@ -79,16 +85,13 @@
         </div>
 
         <figure class="hero-visual">
-          <div class="hero-visual-header">
-            <span>Graphical surgery &amp; identification</span>
-            <code>dagfigure_do_comparison(scm, Do(:A))</code>
-          </div>
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="assets/hero_dag_comparison_dark.svg">
-            <img src="assets/hero_dag_comparison.svg" alt="Side-by-side comparison of factual and intervened causal DAGs under Do(:A) rendered with DAGMakie and CausalDynamics">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/cdm-preview-dark.png">
+            <img src="assets/cdm-preview.png" width="1200" height="630" alt="Three successive latent states, each linked to its own observation. The intervention do(Aₜ = a) affects the transition to Xₜ₊₁.">
           </picture>
           <figcaption class="hero-visual-caption">
-            Pearl’s canonical backdoor-and-mediation DAG (<em>Causality</em>, Fig. 3.1) under <code>Do(:A)</code> surgery rendered with <code>DAGMakie.jl</code> and <code>CausalDynamics.jl</code>: incoming confounding edges from <code>Z₁</code> and <code>W</code> into <code>A</code> are severed while preserving downstream mediation through <code>M</code>.
+            A causal dynamical model links interventions, state evolution and observations.
+            <a href="https://simonab.github.io/causal-dynamics-book/part-observable/28-cdms-unified.html">Read the CDM chapter</a>.
           </figcaption>
         </figure>
       </div>
