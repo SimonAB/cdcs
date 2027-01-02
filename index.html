@@ -245,7 +245,7 @@
             <div>
               <div class="pkg-top">
                 <h3 class="pkg-name">DAGMakie.jl</h3>
-                <span class="pkg-version">v0.5.6 · General</span>
+                <span class="pkg-version">v0.5.7 · General</span>
               </div>
               <div class="pkg-badges">
                 <span class="stratum-badge stratum-structural">Structural</span>
@@ -265,13 +265,13 @@
             <div>
               <div class="pkg-top">
                 <h3 class="pkg-name">CausalWorkbench.jl</h3>
-                <span class="pkg-version">v0.3.7 · General</span>
+                <span class="pkg-version">v0.3.8 · General</span>
               </div>
               <div class="pkg-badges">
                 <span class="stratum-badge stratum-interactive">Cross-stratum · Interactive</span>
               </div>
               <p class="pkg-desc">
-                Interactive browser lens uniting <code>@dag</code> editing, temporal unrolling &amp; exact pre-unrolled DAGs, shared-<code>U</code> sparklines, data falsification, uncertainty inspection &amp; trajectory bands, Quarto widgets &amp; shared Tailscale rooms.
+                Browser canvas-to-script workbench (<code>causal_workbench</code>) for drafting DAGs on desktop or touch devices from starter templates and saving fenced <code>.jl</code> scripts, with collapsible analysis tools (temporal unrolling, shared-<code>U</code> sparklines, falsification, uncertainty bands), Quarto widgets, and QR-shareable Tailscale rooms.
               </p>
             </div>
             <div class="pkg-links">
@@ -414,7 +414,7 @@ P(Y_{A=1} \mid A = 0, Y = y)">Copy LaTeX</button>
           <p class="section-kicker">CausalWorkbench.jl &amp; DAGMakie.jl</p>
           <h2>Visual Workbench &amp; Temporal DAG Gallery</h2>
           <p class="section-lead">
-            Inspect discrete-time causal transitions in the browser with <code>dag_studio(...)</code>: scrub across time slices, verify transition edge parity against <code>unroll_temporal_dag</code>, and compare shared-<code>U</code> counterfactuals.
+            Start a project on an interactive browser canvas with <code>causal_workbench(...)</code> — sketch DAGs on desktop or touch screens, pick from starter templates, and save directly to fenced <code>.jl</code> scripts that preserve downstream analysis code — then open the collapsible analysis tools (<code>dag_studio(...)</code>) to unroll discrete-time transitions, verify edge parity against <code>unroll_temporal_dag</code>, and compare shared-<code>U</code> counterfactuals.
           </p>
         </div>
 
@@ -467,7 +467,7 @@ P(Y_{A=1} \mid A = 0, Y = y)">Copy LaTeX</button>
             <p class="section-kicker">Private Hosting · Global Sharing</p>
             <h3>Self-hosted collaborative DAG rooms via Tailscale</h3>
             <p>
-              Run <code>CausalWorkbench.jl</code> on your own workstation or lab server—cohorts, unreleased study designs, and JSON room histories never leave your machine. Share live multi-editor DAG sessions privately across your research group or globally over HTTPS with a single keyword argument.
+              Run <code>CausalWorkbench.jl</code> on your own workstation or lab server—cohorts, unreleased study designs, and JSON room histories never leave your machine. Share live multi-editor DAG sessions privately across your research group or globally over HTTPS with a single keyword argument, complete with a copyable share link and scannable QR codes in both the browser and terminal.
             </p>
             <div class="tailscale-modes">
               <span class="tailscale-mode">share = :local · workstation only</span>
