@@ -504,10 +504,10 @@ close(handle)</code></pre>
     <section id="case-studies" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <p class="section-kicker">Parity, Benchmarks &amp; Dynamics</p>
+          <p class="section-kicker">Evidence &amp; assumptions</p>
           <h2>Reproducible Case Studies</h2>
           <p class="section-lead">
-            Each showcase verifies floating-point parity against an upstream reference on identical inputs, records warmed benchmarks on the same machine, and embeds the problem in an explicit dynamical causal model. Speed ratios use Julia <code>--threads=1</code> against the serial reference for a like-for-like single-core comparison; where noted, a multi-thread Julia pass shows additional headroom on the same host.
+            What can we learn from observed data, and what depends on the model? These examples compare Julia estimates with R or C++ results and show how assumptions about timing, exposure and shared causes affect the answers.
           </p>
         </div>
 
@@ -523,26 +523,26 @@ close(handle)</code></pre>
             <div class="case-body">
               <div>
                 <p class="case-citation">Miguel &amp; Kremer (2004, <em>Econometrica</em>)</p>
-                <h3>Deworming Externalities, Wild Cluster Bootstrap &amp; 5-Year Dynamics</h3>
+                <h3>How long might the benefits of deworming last?</h3>
                 <div class="case-metrics">
                   <div class="metric-item">
-                    <span class="metric-val">1.45e-13</span>
-                    <span class="metric-lbl">parity vs R (<code>N = 56,496</code>)</span>
+                    <span class="metric-val">75</span>
+                    <span class="metric-lbl">schools in Kenya</span>
                   </div>
                   <div class="metric-item">
-                    <span class="metric-val">23.85× / 29.56×</span>
-                    <span class="metric-lbl">WCB speedup (1t / 20t)</span>
+                    <span class="metric-val">+0.13 pp</span>
+                    <span class="metric-lbl">one round, year 5</span>
                   </div>
                   <div class="metric-item">
-                    <span class="metric-val">+9.7 / +10.7 pp</span>
-                    <span class="metric-lbl">bounce-back &amp; coord. gain</span>
+                    <span class="metric-val">+13.78 pp</span>
+                    <span class="metric-lbl">coordinated treatment, year 5</span>
                   </div>
                 </div>
-                <p class="case-summary">
-                  Reproduces Table IX school-participation regressions across 75 clusters, audits the 2004 spillover coding discrepancy, and embeds PSDP baselines in a semi-annual <code>DiscreteTimeCDM</code> contrasting single-pulse reinfection bounce-back (<code>+9.66 pp</code>) with coordinated biannual MDA (<code>+10.72 pp</code> participation vs isolated local treatment).
-                </p>
+                <p class="case-summary">The corrected school regressions estimated a first-year participation gain of 6.23 percentage points (clustered SE 1.38). The five-year projections ask a different question. How quickly could reinfection erode that gain?</p>
+                <p class="case-summary">Across 2,000 paired simulations, the central 95% of year-five gains over no treatment ranged from 0.12 to 0.14 points after one round and from 13.09 to 14.44 with six-monthly treatment and 80% nearby coverage. These ranges reflect variation in simulated histories with fixed parameters. Both treatment frequency and nearby coverage change.</p>
               </div>
               <div class="case-links">
+                <a href="scripts/cases/schools.jl" download>Download Julia example</a>
                 <a href="https://simonab.github.io/CausalTargeted.jl/dev/showcases/" target="_blank" rel="noopener">CausalTargeted Case Study</a>
                 <a href="https://simonab.github.io/CausalDynamics.jl/dev/showcases/#miguel-kremer" target="_blank" rel="noopener">CausalDynamics Case Study</a>
                 <a href="https://doi.org/10.7910/DVN/28038" target="_blank" rel="noopener">PSDP Dataverse Archive</a>
@@ -554,33 +554,33 @@ close(handle)</code></pre>
           <article class="case-card">
             <div class="case-figures">
               <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="assets/sugihara_ccm_scaling_dark.png">
-                <img src="assets/sugihara_ccm_scaling.png" alt="Convergent cross mapping parity and record-length scaling against cppEDM v1.15.4">
+                <source media="(prefers-color-scheme: dark)" srcset="assets/sugihara_temporal_graphs_dark.svg">
+                <img src="assets/sugihara_temporal_graphs.svg" alt="Direct coupling and a shared driver in two temporal graphs">
               </picture>
             </div>
             <div class="case-body">
               <div>
                 <p class="case-citation">Sugihara et al. (2012, <em>Science</em>)</p>
-                <h3>Convergent Cross Mapping &amp; Observational Equivalence Under Intervention</h3>
+                <h3>Can identical observations imply different responses?</h3>
                 <div class="case-metrics">
                   <div class="metric-item">
-                    <span class="metric-val">5.55e-17</span>
-                    <span class="metric-lbl">parity vs <code>cppEDM</code> v1.15.4</span>
+                    <span class="metric-val">42</span>
+                    <span class="metric-lbl">CCM comparisons</span>
                   </div>
                   <div class="metric-item">
-                    <span class="metric-val">2.87×</span>
-                    <span class="metric-lbl">warmed serial speedup</span>
+                    <span class="metric-val">&lt; 5.28 × 10⁻¹⁶</span>
+                    <span class="metric-lbl">absolute error vs cppEDM</span>
                   </div>
                   <div class="metric-item">
-                    <span class="metric-val">0.56 vs 0.00</span>
-                    <span class="metric-lbl">pulse response (<code>4.44e-16</code> factual)</span>
+                    <span class="metric-val">0.56 vs 0</span>
+                    <span class="metric-lbl">next-step response</span>
                   </div>
                 </div>
-                <p class="case-summary">
-                  Verifies CCM parity on the California sardine–anchovy–SST dataset and synthetic scaling (<code>n = 128–512</code>) against <code>cppEDM</code>, then constructs two <code>DiscreteTimeCDM</code> models whose factual trajectories match to machine precision (<code>4.44e-16</code>) while diverging cleanly under <code>do(X₁₆₀ := X₁₆₀ + 1)</code>.
-                </p>
+                <p class="case-summary">On the fisheries data, Julia reproduced the convergent cross mapping results from cppEDM. In a separate simulation, two models produce the same observed trajectories. Raising X by one unit increases Y by 0.56 at the next step under direct coupling and leaves Y unchanged under a shared driver.</p>
+                <p class="case-summary">Load the Julia example and run <code>explore(false)</code> to inspect the hidden driver. Try <code>explore(false; preview=true, port=8093)</code> to see which arrow the intervention cuts. Previewing an intervention cannot supply the missing measurement.</p>
               </div>
               <div class="case-links">
+                <a href="scripts/cases/fisheries.jl" download>Download Julia example</a>
                 <a href="https://simonab.github.io/CausalDynamics.jl/dev/showcases/#sugihara" target="_blank" rel="noopener">CausalDynamics Case Study</a>
                 <a href="https://simonab.github.io/CausalWorkbench.jl/dev/showcases/" target="_blank" rel="noopener">CausalWorkbench Case Study</a>
                 <a href="https://doi.org/10.1126/science.1227079" target="_blank" rel="noopener">Sugihara et al. (2012)</a>
@@ -599,26 +599,26 @@ close(handle)</code></pre>
             <div class="case-body">
               <div>
                 <p class="case-citation">Hernán &amp; Robins (2020, <em>What If</em> / NHEFS)</p>
-                <h3>Smoking Cessation, Weight Change &amp; Quit Schedules</h3>
+                <h3>How does the timing of smoking cessation affect weight gain?</h3>
                 <div class="case-metrics">
                   <div class="metric-item">
-                    <span class="metric-val">8.29e-13</span>
-                    <span class="metric-lbl">IPW parity vs R (<code>N = 1,566</code>)</span>
-                  </div>
-                  <div class="metric-item">
-                    <span class="metric-val">~11× / ~10×</span>
-                    <span class="metric-lbl">IPW / g-formula speedup</span>
+                    <span class="metric-val">1,566</span>
+                    <span class="metric-lbl">complete records</span>
                   </div>
                   <div class="metric-item">
                     <span class="metric-val">+3.44 kg</span>
-                    <span class="metric-lbl">IPW effect of quitting</span>
+                    <span class="metric-lbl">weighted comparison</span>
+                  </div>
+                  <div class="metric-item">
+                    <span class="metric-val">+3.52 kg</span>
+                    <span class="metric-lbl">standardised comparison</span>
                   </div>
                 </div>
-                <p class="case-summary">
-                  Matches textbook stabilised IPW (<code>+3.441 kg</code>) and linear g-formula (<code>+3.517 kg</code>) on the public NHEFS complete-case extract, then embeds an annual cessation–weight <code>DiscreteTimeCDM</code> that compares sustained and one-year quit schedules under assumed weight drifts.
-                </p>
+                <p class="case-summary">In NHEFS, people who quit gained more weight over 11 years than continuing smokers. Julia and R agreed within 10⁻¹⁰ kg on both adjusted comparisons. The endpoint data alone cannot tell us when the extra weight accrued.</p>
+                <p class="case-summary">A separate one-step estimate of 3.42 kg (SE 0.53) anchors 10,000 paired draws. If each year off cigarettes adds an equal amount and that gain persists, quitting for one year adds 0.31 kg on average (central 95% of draws 0.22–0.40). The range propagates sampling uncertainty under those assumptions.</p>
               </div>
               <div class="case-links">
+                <a href="scripts/cases/cessation.jl" download>Download Julia example</a>
                 <a href="https://simonab.github.io/CausalTargeted.jl/dev/showcases/" target="_blank" rel="noopener">CausalTargeted Case Study</a>
                 <a href="https://simonab.github.io/CausalDynamics.jl/dev/showcases/#nhefs" target="_blank" rel="noopener">CausalDynamics Case Study</a>
                 <a href="https://vincentarelbundock.github.io/Rdatasets/doc/causaldata/nhefs.html" target="_blank" rel="noopener">NHEFS extract</a>
@@ -637,24 +637,23 @@ close(handle)</code></pre>
             <div class="case-body">
               <div>
                 <p class="case-citation">Abadie, Diamond &amp; Hainmueller (2010, <em>JASA</em>)</p>
-                <h3>Proposition 99: DiD, Synthetic California &amp; Parallel Trends</h3>
+                <h3>How much did cigarette sales fall in California?</h3>
                 <div class="case-metrics">
                   <div class="metric-item">
-                    <span class="metric-val">1.42e-14</span>
-                    <span class="metric-lbl">DiD ATT parity vs R</span>
+                    <span class="metric-val">39</span>
+                    <span class="metric-lbl">states</span>
                   </div>
                   <div class="metric-item">
-                    <span class="metric-val">~15×</span>
-                    <span class="metric-lbl">synthetic-control fit speedup</span>
+                    <span class="metric-val">−26.81 packs</span>
+                    <span class="metric-lbl">1988–2000 difference in differences</span>
                   </div>
                   <div class="metric-item">
-                    <span class="metric-val">−19.0 packs</span>
-                    <span class="metric-lbl">SC post-period gap</span>
+                    <span class="metric-val">−19.00 packs</span>
+                    <span class="metric-lbl">mean annual gap, 1989–2000</span>
                   </div>
                 </div>
-                <p class="case-summary">
-                  Reproduces the California tobacco panel: the 1988-versus-2000 DiD ATT is <code>−26.811</code> packs in both R and <code>run_did_2x2</code> (no standard error, since only one state is treated), and a matching projected-gradient synthetic control recovers a 1989–2000 mean gap of <code>−18.997</code> packs (pre-treatment MSPE <code>2.91</code>; weights agree to <code>7e-12</code>).
-                </p>
+                <p class="case-summary">From 1988 to 2000, sales fell by 26.81 more packs per person in California than in the other states on average. A policy interpretation requires parallel trends without Proposition 99. With one treated state, we cannot estimate variation between treated states.</p>
+                <p class="case-summary">The intervention graph sets policy to zero. For a second comparison, we weighted the other states to match California’s sales in 1970–1988. The annual gap averaged −19.00 packs per person over the next 12 years. This simplified synthetic control uses sales alone. The original study included other predictors.</p>
               </div>
               <div class="case-links">
                 <a href="https://simonab.github.io/CausalTargeted.jl/dev/showcases/" target="_blank" rel="noopener">CausalTargeted Case Study</a>
